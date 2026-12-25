@@ -289,6 +289,12 @@ lane :release do
 end
 
 platform :ios do
+  desc "Build signed IPA only (no upload). Output: build/ios/BarkOff.ipa"
+  lane :build do
+    build_ios_ipa!
+    UI.success("IPA ready at #{IPA_PATH}")
+  end
+
   desc "Build, submit for review, and release automatically when Apple approves"
   lane :release do
     release_ios!
